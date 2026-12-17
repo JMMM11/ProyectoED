@@ -1,0 +1,7 @@
+50,Laptop Dell,850.00,10
+30,Teclado Mec.,45.50,25
+70,Monitor 24",180.00,15
+20,Cable HDMI,12.00,50
+40,Audifonos,35.00,30
+60,Webcam HD,55.00,18
+80,Mouse Gamer,28.00,40

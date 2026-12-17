@@ -1,33 +1,27 @@
-import java.util.Locale;
-
 public class Venta {
-    private int id;
-    private int codigoProducto;
-    private int cantidad;
-    private double precioUnitario;
-    private double total;
+private int id, codeProduct, cant;
+private double precio;
+private double total;
+public Venta(int id, int codeProduct, int cant, double precio) {
+this.id = id;
+this.codeProduct = codeProduct;
+this.cant = cant;
+this.precio = precio;
+this.total = cant * precio;
+}
+public int getId() { return id; }
+public int getCodeProduct() { return codeProduct; }
+public int getCant() { return cant; }
+public double getPrecio() { return precio; }
+public double getTotal() { return total; }
 
-    public Venta(int id, int codigoProducto, int cantidad, double precioUnitario) {
-        this.id = id;
-        this.codigoProducto = codigoProducto;
-        this.cantidad = cantidad;
-        this.precioUnitario = precioUnitario;
-        this.total = cantidad * precioUnitario;
-    }
+// Línea para ventas.csv con el orden del encabezado: id,codeProduct,cant,precio
+public String aCsv() {
+return id + "," + codeProduct + "," + cant + "," + String.format(java.util.Locale.US, "%.2f", precio);
+}
 
-    public int getId() { return id; }
-    public int getCodigoProducto() { return codigoProducto; }
-    public int getCantidad() { return cantidad; }
-    public double getPrecioUnitario() { return precioUnitario; }
-    public double getTotal() { return total; }
-    
-    public String aCsv() {
-        return String.format(Locale.US, "%d,%d,%d,%.2f", id, codigoProducto, cantidad, precioUnitario);
-    }
-
-    @Override
-    public String toString() {
-        return String.format(Locale.US, "Venta #%d | producto %d | %d x $%.2f = $%.2f",
-                id, codigoProducto, cantidad, precioUnitario, total);
-    }
+@Override
+public String toString() {
+return String.format("[Venta %d | Producto %d | Cant: %2d | $%7.2f c/u | Total: $%8.2f]", id, codeProduct, cant, precio, total);
+}
 }

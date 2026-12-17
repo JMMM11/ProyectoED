@@ -1,0 +1,5 @@
+abc,Producto sin id numerico,10.00,5
+30,Linea incompleta,15.00
+
+40,Precio negativo,-8.00,3
+50,Laptop Dell,850.00,10

@@ -1,0 +1,3 @@
+50,Laptop Dell,850.00,10
+30,Teclado Mec.,45.50,25
+50,Laptop Dell repetida,900.00,5

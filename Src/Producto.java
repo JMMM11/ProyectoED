@@ -1,37 +1,30 @@
-import java.util.Locale;
-
 public class Producto {
-    private int codigo;
+    private int id;
     private String nombre;
-    private String categoria;
     private double precio;
     private int stock;
 
-    public Producto(int codigo, String nombre, String categoria, double precio, int stock) {
-        this.codigo = codigo;
+    public Producto(int id, String nombre, double precio, int stock) {
+        this.id = id;
         this.nombre = nombre;
-        this.categoria = categoria;
         this.precio = precio;
         this.stock = stock;
     }
 
-    public int getCodigo() { return codigo; }
+    public int getId() { return id; }
     public String getNombre() { return nombre; }
-    public String getCategoria() { return categoria; }
     public double getPrecio() { return precio; }
-    public int getStock() { return stock; }
-
     public void setPrecio(double precio) { this.precio = precio; }
+    public int getStock() { return stock; }
     public void setStock(int stock) { this.stock = stock; }
 
+    // Línea para productos.txt con el orden id,nombre,precio,stock
     public String aCsv() {
-        return String.format(Locale.US, "%d,%s,%s,%.2f,%d", codigo, nombre, categoria, precio, stock);
+        return id + "," + nombre + "," + String.format(java.util.Locale.US, "%.2f", precio) + "," + stock;
     }
 
     @Override
     public String toString() {
-        return String.format(Locale.US, "[%d] %-22s %-10s $%6.2f  stock: %d",
-                codigo, nombre, categoria, precio, stock);
+        return String.format("[ID: %d | %-15s | $%6.2f | Stock: %2d]", id, nombre, precio, stock);
     }
-
 }

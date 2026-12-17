@@ -1,0 +1,5 @@
+10,Producto A,10.00,5
+20,Producto B,20.00,5
+30,Producto C,30.00,5
+40,Producto D,40.00,5
+50,Producto E,50.00,5
