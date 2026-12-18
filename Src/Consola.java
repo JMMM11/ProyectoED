@@ -1,9 +1,9 @@
 import java.util.Scanner;
 
-// Lectura segura del teclado: nunca lanza excepción por texto inválido o vacío
+// Lee lo que escribe el usuario sin que el programa se caiga por texto inválido o vacío
 public class Consola {
 
-    // conversión de texto a entero o decimal si no devuelve null. 
+    // Convierte el texto en número entero o decimal. Si no se puede, devuelve null
     public static Integer aEntero(String texto) {
         if (texto == null) return null;
         try {
@@ -24,7 +24,7 @@ public class Consola {
         }
     }
 
-    // Pregunta hasta que el número sea válido y esté entre min y max.
+    // Pregunta una y otra vez hasta que el número sea válido y esté entre min y max
     public static int leerEntero(Scanner sc, String mensaje, int min, int max, int siSeAcaba) {
         while (true) {
             System.out.print(mensaje);
@@ -32,13 +32,13 @@ public class Consola {
                 System.out.println();
                 return siSeAcaba;
             }
-            // es lo mismo pero para precios la conversión de decimales
             Integer n = aEntero(sc.nextLine());
             if (n != null && n >= min && n <= max) return n;
             System.out.println("Valor no válido. Escriba un número entre " + min + " y " + max + ".");
         }
     }
 
+    // Lo mismo que leerEntero, pero para números con decimales como los precios
     public static double leerDecimal(Scanner sc, String mensaje, double min, double max) {
         while (true) {
             System.out.print(mensaje);
@@ -52,7 +52,7 @@ public class Consola {
         }
     }
 
-    // Pide texto no vacío y sin comas, porque la coma separa los campos en el csv.   
+    // Pide un texto que no esté vacío ni tenga comas, porque la coma separa los campos del archivo
     public static String leerTexto(Scanner sc, String mensaje) 
     {
         while (true) {

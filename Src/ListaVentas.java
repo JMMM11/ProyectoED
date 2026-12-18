@@ -77,13 +77,13 @@ public class ListaVentas {
         }
     }
 
-    // Apoyo a la persistencia y al menú
+    // Métodos que usan el menú y el guardado de archivos
 
     public boolean estaVacia() {
         return cabeza == null;
     }
 
-    // Id más alto de la lista, para numerar la siguiente venta
+    // Busca el ID más alto de la lista para darle el siguiente número a la venta nueva
     public int mayorId() {
         int mayor = 0;
         NodoVenta actual = cabeza;
@@ -94,7 +94,7 @@ public class ListaVentas {
         return mayor;
     }
 
-    // Escribe cada venta en el orden de la lista, de la cabeza a la cola
+    // Guarda cada venta en el archivo, en orden de la cabeza a la cola
     public void guardarEn(java.io.BufferedWriter bw) throws java.io.IOException {
         NodoVenta actual = cabeza;
         while (actual != null) {

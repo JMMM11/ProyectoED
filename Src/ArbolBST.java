@@ -6,7 +6,7 @@ public class ArbolBST {
         this.raiz = null;
     }
 
-    // 1. INSERCIÓN
+    // 1. Insertar: el producto va a la izquierda si su ID es menor y a la derecha si es mayor
     public void insertar(Producto nuevoProducto) {
         this.raiz = insertarRecursivo(this.raiz, nuevoProducto);
     }
@@ -25,7 +25,7 @@ public class ArbolBST {
         return actual;
     }
 
-    // 2. BÚSQUEDA
+    // 2. Buscar: baja por el árbol comparando IDs hasta encontrar el producto o llegar a null
     public Producto buscar(int idBuscado) {
         NodoArbol resultado = buscarRecursivo(this.raiz, idBuscado);
         return resultado != null ? resultado.dato : null;
@@ -41,7 +41,7 @@ public class ArbolBST {
         return buscarRecursivo(actual.derecho, idBuscado);
     }
 
-    // 3. RECORRIDOS EN PROFUNDIDAD (DFS)
+    // 3. Recorridos en profundidad (DFS): InOrden, PreOrden y PostOrden
     public void recorridoInOrden() {
         if (raiz == null) {
             System.out.println("Árbol vacío.");
@@ -90,7 +90,7 @@ public class ArbolBST {
         }
     }
 
-    // 4. RECORRIDO POR NIVELES (BFS - Cola Manual)
+    // 4. Recorrido por niveles (BFS): usa una cola hecha a mano para ir nivel por nivel
     public void recorridoPorNiveles() {
         if (raiz == null) {
             System.out.println("Árbol vacío.");
@@ -138,7 +138,7 @@ public class ArbolBST {
         }
     }
 
-    // 5. MÉTRICAS Y VISUALIZACIÓN
+    // 5. Cuenta los nodos, calcula la altura y dibuja el árbol en la consola
     public int contarNodos() {
         return contarNodosRecursivo(this.raiz);
     }
@@ -177,7 +177,7 @@ public class ArbolBST {
         imprimirVisualRecursivo(actual.izquierdo, nivel + 1);
     }
 
-    // 6. ELIMINACIÓN (0, 1 y 2 Hijos con Sucesor InOrden)
+    // 6. Eliminar: cubre los casos de 0, 1 y 2 hijos, este último con el sucesor InOrden
     public boolean eliminar(int idEliminar) {
         if (buscar(idEliminar) == null) return false;
         this.raiz = eliminarRecursivo(this.raiz, idEliminar);
@@ -192,15 +192,15 @@ public class ArbolBST {
         } else if (idEliminar > actual.dato.getId()) {
             actual.derecho = eliminarRecursivo(actual.derecho, idEliminar);
         } else {
-            // Caso 1: 0 hijos (hoja)
+            // Caso 1: es una hoja, así que solo se quita
             if (actual.izquierdo == null && actual.derecho == null) {
                 return null;
             }
-            // Caso 2: 1 hijo
+            // Caso 2: tiene un solo hijo, y ese hijo ocupa su lugar
             if (actual.izquierdo == null) return actual.derecho;
             if (actual.derecho == null) return actual.izquierdo;
 
-            // Caso 3: 2 hijos (Sucesor InOrden)
+            // Caso 3: tiene dos hijos. Se copia el sucesor InOrden (el menor de la derecha) y luego se borra ese
             NodoArbol sucesor = encontrarMinimo(actual.derecho);
             actual.dato = sucesor.dato;
             actual.derecho = eliminarRecursivo(actual.derecho, sucesor.dato.getId());
@@ -215,9 +215,9 @@ public class ArbolBST {
         return nodo;
     }
 
-    // 7. APOYO A LA PERSISTENCIA
-    // Escribe cada producto en PreOrden (raíz, izquierdo, derecho).
-    // Al volver a cargar en ese orden, el árbol queda con la misma forma.
+    // 7. Guardar en archivo
+    // Guarda los productos en PreOrden (raíz, izquierdo, derecho)
+    // Así, al volver a cargarlos en ese orden, el árbol queda con la misma forma
     public void guardarEn(java.io.BufferedWriter bw) throws java.io.IOException {
         guardarPreOrden(this.raiz, bw);
     }

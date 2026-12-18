@@ -36,7 +36,7 @@ public class Producto {
         this.stock = stock;
     }
 
-    // Línea para productos.txt con el orden id,nombre,precio,stock
+    // Arma la línea para productos.txt en el orden id,nombre,precio,stock
     public String aCsv() {
         return id + "," + nombre + "," + String.format(java.util.Locale.US, "%.2f", precio) + "," + stock;
     }

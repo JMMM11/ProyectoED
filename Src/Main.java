@@ -1,7 +1,7 @@
 import java.util.Scanner;
 
-// Menú de consola del sistema de inventario y ventas.
-// Al iniciar carga Data/productos.txt y Data/ventas.csv, al salir los guarda.
+// Menú en consola para manejar el inventario y las ventas
+// Al empezar carga Data/productos.txt y Data/ventas.csv, y al salir los guarda
 public class Main {
 
     static final String RUTA_PRODUCTOS = "Data/productos.txt";

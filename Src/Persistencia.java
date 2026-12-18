@@ -10,15 +10,15 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 
-// Carga y guarda el inventario (productos.txt) y las ventas (ventas.csv).
-// Los datos van directo al ArbolBST y a la ListaVentas, sin arreglos intermedios.
-// Formato productos.txt: id,nombre,precio,stock            (sin encabezado)
-// Formato ventas.csv:    id,codeProduct,cant,precio        (con encabezado)
+// Carga y guarda el inventario (productos.txt) y las ventas (ventas.csv)
+// Los datos van directo al árbol y a la lista, sin pasar por arreglos
+// Formato de productos.txt: id,nombre,precio,stock (sin encabezado)
+// Formato de ventas.csv: id,codeProduct,cant,precio (con encabezado)
 public class Persistencia {
 
     public static final String ENCABEZADO_VENTAS = "id,codeProduct,cant,precio";
 
-    // Resumen de una carga, para el menú y para las pruebas
+    // Guarda cuántas líneas se cargaron y cuántas se saltaron, para el menú y las pruebas
     public static class ResultadoCarga {
 
         public boolean archivoExiste;
@@ -71,7 +71,7 @@ public class Persistencia {
         return r;
     }
 
-    // Devuelve el producto de la línea o null si la línea no es válida
+    // Convierte una línea del archivo en producto. Si la línea está mal, devuelve null
     static Producto leerProducto(String linea) {
         String[] p = linea.split(",", -1);
         if (p.length != 4) return null;
@@ -119,7 +119,7 @@ public class Persistencia {
                 numero++;
                 linea = limpiar(linea, numero);
                 if (linea.isEmpty()) continue;
-                // El encabezado se reconoce por su texto, no por ser la primera línea
+                // El encabezado se detecta por lo que dice, no por ser la primera línea
                 if (linea.toLowerCase().startsWith("id,")) continue;
 
                 Venta v = leerVenta(linea);
@@ -176,7 +176,7 @@ public class Persistencia {
 
     // ---------- APOYO ----------
 
-    // UTF-8 explícito: con la codificación por defecto de Windows las tildes se dañan
+    // Se usa UTF-8 a propósito, porque con la codificación normal de Windows se dañan las tildes
     private static BufferedReader abrirLectura(File f) throws IOException {
         return new BufferedReader(new InputStreamReader(new FileInputStream(f), StandardCharsets.UTF_8));
     }
@@ -185,7 +185,7 @@ public class Persistencia {
         return new BufferedWriter(new OutputStreamWriter(new FileOutputStream(f), StandardCharsets.UTF_8));
     }
 
-    // Quita espacios y la marca BOM que el Bloc de notas agrega al inicio del archivo
+    // Quita los espacios y la marca BOM que el Bloc de notas pone al inicio del archivo
     private static String limpiar(String linea, int numero) {
         if (numero == 1 && linea.startsWith("﻿")) linea = linea.substring(1);
         return linea.trim();
@@ -202,8 +202,8 @@ public class Persistencia {
         }
     }
 
-    // Se escribe primero en .tmp y luego se reemplaza el archivo real.
-    // Si el programa falla a mitad del guardado, el archivo anterior queda intacto.
+    // Primero se guarda en un .tmp y después ese archivo reemplaza al real
+    // Así, si el programa falla a mitad del guardado, el archivo anterior no se pierde
     private static void reemplazar(File temporal, File destino) throws IOException {
         Files.move(temporal.toPath(), destino.toPath(), StandardCopyOption.REPLACE_EXISTING);
     }

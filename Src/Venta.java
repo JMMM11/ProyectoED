@@ -32,7 +32,7 @@ public class Venta {
         return total;
     }
 
-    // Línea para ventas.csv con el orden del encabezado: id,codeProduct,cant,precio
+    // Arma la línea para ventas.csv en el mismo orden del encabezado: id,codeProduct,cant,precio
     public String aCsv() {
         return id + "," + codeProduct + "," + cant + "," + String.format(java.util.Locale.US, "%.2f", precio);
     }

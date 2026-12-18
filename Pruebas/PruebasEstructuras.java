@@ -1,5 +1,5 @@
-// Ejecuta las pruebas P-01 a P-24 del plan de Antony contra las clases reales del proyecto.
-// Correr desde la carpeta del proyecto, porque P-19 a P-21 leen los archivos de Data/.
+// Corre las pruebas P-01 a P-24 del plan de Antony con las clases reales del proyecto
+// Hay que correrlo desde la carpeta del proyecto, porque P-19 a P-21 leen archivos de Data/
 // Compilar: javac -encoding UTF-8 -d out Src/*.java Pruebas/*.java
 // Correr:   java -Dstdout.encoding=UTF-8 -cp out PruebasEstructuras
 public class PruebasEstructuras {
@@ -35,7 +35,7 @@ public class PruebasEstructuras {
         return l;
     }
 
-    // Totales de la lista en el orden en que mostrar() los imprime
+    // Saca los totales de la lista en el mismo orden en que los imprime mostrar()
     static String totales(ListaVentas l) {
         String texto = salida(l::mostrar);
         java.util.regex.Matcher m = java.util.regex.Pattern.compile("Total: \\$\\s*([0-9.]+)").matcher(texto);
@@ -78,7 +78,7 @@ public class PruebasEstructuras {
         );
 
         a = arbolBase();
-        a.eliminar(20); // 30 queda con un solo hijo (40)
+        a.eliminar(20); // Así el 30 se queda con un solo hijo (el 40)
         r = a.eliminar(30);
         check(
             "P-04",
