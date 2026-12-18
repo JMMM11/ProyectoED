@@ -1,4 +1,5 @@
 public class NodoArbol {
+
     Producto dato;
     NodoArbol izquierdo;
     NodoArbol derecho;

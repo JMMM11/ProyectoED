@@ -1,4 +1,5 @@
 public class MainDePrueba {
+
     public static void main(String[] args) {
         ArbolBST inventario = new ArbolBST();
 
@@ -35,7 +36,9 @@ public class MainDePrueba {
         System.out.println("\n=== 7. PRUEBA DE BÚSQUEDA ===");
         Producto encontrado = inventario.buscar(60);
         System.out.println("Buscando ID 60: " + (encontrado != null ? encontrado : "No encontrado"));
-        System.out.println("Buscando ID 99: " + (inventario.buscar(99) != null ? "Encontrado" : "No encontrado"));
+        System.out.println(
+            "Buscando ID 99: " + (inventario.buscar(99) != null ? "Encontrado" : "No encontrado")
+        );
 
         // 5. Prueba de Eliminación (Caso estrella: 2 hijos - Raíz 50)
         System.out.println("\n=== 8. ELIMINANDO ID 50 (CASO DE 2 HIJOS) ===");

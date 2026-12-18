@@ -23,20 +23,49 @@ public class Main {
             opcion = Consola.leerEntero(sc, "Opción: ", 0, 13, 0);
             System.out.println();
             switch (opcion) {
-                case 1: registrarProducto(); break;
-                case 2: buscarProducto(); break;
-                case 3: modificarProducto(); break;
-                case 4: eliminarProducto(); break;
-                case 5: inventario.recorridoInOrden(); break;
-                case 6: verArbol(); break;
-                case 7: registrarVenta(); break;
-                case 8: buscarVenta(); break;
-                case 9: modificarVenta(); break;
-                case 10: anularVenta(); break;
-                case 11: mostrarVentas(); break;
-                case 12: reporteVentas(); break;
-                case 13: guardar(); break;
-                case 0: guardar(); System.out.println("Hasta luego."); break;
+                case 1:
+                    registrarProducto();
+                    break;
+                case 2:
+                    buscarProducto();
+                    break;
+                case 3:
+                    modificarProducto();
+                    break;
+                case 4:
+                    eliminarProducto();
+                    break;
+                case 5:
+                    inventario.recorridoInOrden();
+                    break;
+                case 6:
+                    verArbol();
+                    break;
+                case 7:
+                    registrarVenta();
+                    break;
+                case 8:
+                    buscarVenta();
+                    break;
+                case 9:
+                    modificarVenta();
+                    break;
+                case 10:
+                    anularVenta();
+                    break;
+                case 11:
+                    mostrarVentas();
+                    break;
+                case 12:
+                    reporteVentas();
+                    break;
+                case 13:
+                    guardar();
+                    break;
+                case 0:
+                    guardar();
+                    System.out.println("Hasta luego.");
+                    break;
             }
         } while (opcion != 0);
     }
@@ -87,7 +116,10 @@ public class Main {
     static void modificarProducto() {
         int id = Consola.leerEntero(sc, "ID del producto: ", 1, MAX_ID, 1);
         Producto p = inventario.buscar(id);
-        if (p == null) { System.out.println("No existe un producto con el ID " + id + "."); return; }
+        if (p == null) {
+            System.out.println("No existe un producto con el ID " + id + ".");
+            return;
+        }
         System.out.println(p);
         int que = Consola.leerEntero(sc, "1. Precio  2. Stock  0. Cancelar: ", 0, 2, 0);
         if (que == 1) p.setPrecio(Consola.leerDecimal(sc, "Nuevo precio: ", 0, 1000000));
@@ -97,16 +129,27 @@ public class Main {
 
     static void eliminarProducto() {
         int id = Consola.leerEntero(sc, "ID a eliminar: ", 1, MAX_ID, 1);
-        System.out.println(inventario.eliminar(id) ? "Producto eliminado." : "No existe un producto con el ID " + id + ".");
+        System.out.println(
+            inventario.eliminar(id) ? "Producto eliminado." : "No existe un producto con el ID " + id + "."
+        );
     }
 
     static void verArbol() {
-        System.out.println("PreOrden:");    inventario.recorridoPreOrden();
-        System.out.println("PostOrden:");   inventario.recorridoPostOrden();
-        System.out.println("Por niveles:"); inventario.recorridoPorNiveles();
+        System.out.println("PreOrden:");
+        inventario.recorridoPreOrden();
+        System.out.println("PostOrden:");
+        inventario.recorridoPostOrden();
+        System.out.println("Por niveles:");
+        inventario.recorridoPorNiveles();
         System.out.println("Forma del árbol (la raíz a la izquierda):");
         inventario.imprimirArbolVisual();
-        System.out.println("Productos: " + inventario.contarNodos() + " | Altura: " + inventario.calcularAltura() + " niveles");
+        System.out.println(
+            "Productos: " +
+                inventario.contarNodos() +
+                " | Altura: " +
+                inventario.calcularAltura() +
+                " niveles"
+        );
     }
 
     // ---------- VENTAS ----------
@@ -114,8 +157,14 @@ public class Main {
     static void registrarVenta() {
         int idProducto = Consola.leerEntero(sc, "ID del producto vendido: ", 1, MAX_ID, 1);
         Producto p = inventario.buscar(idProducto);
-        if (p == null) { System.out.println("No existe un producto con el ID " + idProducto + "."); return; }
-        if (p.getStock() == 0) { System.out.println("Sin stock de " + p.getNombre() + "."); return; }
+        if (p == null) {
+            System.out.println("No existe un producto con el ID " + idProducto + ".");
+            return;
+        }
+        if (p.getStock() == 0) {
+            System.out.println("Sin stock de " + p.getNombre() + ".");
+            return;
+        }
         System.out.println(p);
         int cant = Consola.leerEntero(sc, "Cantidad (1 a " + p.getStock() + "): ", 1, p.getStock(), 1);
         int id = ventas.mayorId() + 1;
@@ -134,12 +183,24 @@ public class Main {
     static void modificarVenta() {
         int id = Consola.leerEntero(sc, "Número de venta: ", 1, MAX_ID, 1);
         Venta v = ventas.buscar(id);
-        if (v == null) { System.out.println("No existe la venta " + id + "."); return; }
+        if (v == null) {
+            System.out.println("No existe la venta " + id + ".");
+            return;
+        }
         Producto p = inventario.buscar(v.getCodeProduct());
-        if (p == null) { System.out.println("El producto de esta venta ya no está en el inventario."); return; }
+        if (p == null) {
+            System.out.println("El producto de esta venta ya no está en el inventario.");
+            return;
+        }
         System.out.println(v);
         int disponible = p.getStock() + v.getCant();
-        int nueva = Consola.leerEntero(sc, "Nueva cantidad (1 a " + disponible + "): ", 1, disponible, v.getCant());
+        int nueva = Consola.leerEntero(
+            sc,
+            "Nueva cantidad (1 a " + disponible + "): ",
+            1,
+            disponible,
+            v.getCant()
+        );
         ventas.modificar(id, new Venta(id, v.getCodeProduct(), nueva, v.getPrecio()));
         p.setStock(disponible - nueva);
         System.out.println("Venta actualizada: " + ventas.buscar(id));
@@ -148,19 +209,28 @@ public class Main {
     static void anularVenta() {
         int id = Consola.leerEntero(sc, "Número de venta a anular: ", 1, MAX_ID, 1);
         Venta v = ventas.buscar(id);
-        if (v == null || !ventas.eliminar(id)) { System.out.println("No existe la venta " + id + "."); return; }
+        if (v == null || !ventas.eliminar(id)) {
+            System.out.println("No existe la venta " + id + ".");
+            return;
+        }
         Producto p = inventario.buscar(v.getCodeProduct());
         if (p != null) p.setStock(p.getStock() + v.getCant());
         System.out.println("Venta anulada, el stock se devolvió al inventario.");
     }
 
     static void mostrarVentas() {
-        if (ventas.estaVacia()) { System.out.println("No hay ventas registradas."); return; }
+        if (ventas.estaVacia()) {
+            System.out.println("No hay ventas registradas.");
+            return;
+        }
         ventas.mostrar();
     }
 
     static void reporteVentas() {
-        if (ventas.estaVacia()) { System.out.println("No hay ventas registradas."); return; }
+        if (ventas.estaVacia()) {
+            System.out.println("No hay ventas registradas.");
+            return;
+        }
         ventas.ordenarPorTotal();
         System.out.println("Ventas de menor a mayor total:");
         ventas.mostrar();
@@ -169,8 +239,11 @@ public class Main {
     // ---------- ARCHIVOS ----------
 
     static void guardar() {
-        boolean ok = Persistencia.guardarProductos(RUTA_PRODUCTOS, inventario)
-                   & Persistencia.guardarVentas(RUTA_VENTAS, ventas);
-        System.out.println(ok ? "Datos guardados en la carpeta Data." : "No se pudieron guardar todos los datos.");
+        boolean ok =
+            Persistencia.guardarProductos(RUTA_PRODUCTOS, inventario) &
+            Persistencia.guardarVentas(RUTA_VENTAS, ventas);
+        System.out.println(
+            ok ? "Datos guardados en la carpeta Data." : "No se pudieron guardar todos los datos."
+        );
     }
 }

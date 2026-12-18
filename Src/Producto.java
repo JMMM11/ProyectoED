@@ -1,4 +1,5 @@
 public class Producto {
+
     private int id;
     private String nombre;
     private double precio;
@@ -11,12 +12,29 @@ public class Producto {
         this.stock = stock;
     }
 
-    public int getId() { return id; }
-    public String getNombre() { return nombre; }
-    public double getPrecio() { return precio; }
-    public void setPrecio(double precio) { this.precio = precio; }
-    public int getStock() { return stock; }
-    public void setStock(int stock) { this.stock = stock; }
+    public int getId() {
+        return id;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public double getPrecio() {
+        return precio;
+    }
+
+    public void setPrecio(double precio) {
+        this.precio = precio;
+    }
+
+    public int getStock() {
+        return stock;
+    }
+
+    public void setStock(int stock) {
+        this.stock = stock;
+    }
 
     // Línea para productos.txt con el orden id,nombre,precio,stock
     public String aCsv() {

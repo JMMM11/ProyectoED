@@ -20,6 +20,7 @@ public class Persistencia {
 
     // Resumen de una carga, para el menú y para las pruebas
     public static class ResultadoCarga {
+
         public boolean archivoExiste;
         public int cargados;
         public int omitidos;
@@ -27,8 +28,12 @@ public class Persistencia {
         @Override
         public String toString() {
             if (!archivoExiste) return "archivo no encontrado, se inicia sin datos";
-            return cargados + (cargados == 1 ? " registro cargado, " : " registros cargados, ")
-                 + omitidos + (omitidos == 1 ? " línea omitida" : " líneas omitidas");
+            return (
+                cargados +
+                (cargados == 1 ? " registro cargado, " : " registros cargados, ") +
+                omitidos +
+                (omitidos == 1 ? " línea omitida" : " líneas omitidas")
+            );
         }
     }
 

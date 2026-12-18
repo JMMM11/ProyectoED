@@ -29,7 +29,10 @@ public class Consola {
     public static int leerEntero(Scanner sc, String mensaje, int min, int max, int siSeAcaba) {
         while (true) {
             System.out.print(mensaje);
-            if (!sc.hasNextLine()) { System.out.println(); return siSeAcaba; }
+            if (!sc.hasNextLine()) {
+                System.out.println();
+                return siSeAcaba;
+            }
             Integer n = aEntero(sc.nextLine());
             if (n != null && n >= min && n <= max) return n;
             System.out.println("Valor no válido. Escriba un número entre " + min + " y " + max + ".");
@@ -39,7 +42,10 @@ public class Consola {
     public static double leerDecimal(Scanner sc, String mensaje, double min, double max) {
         while (true) {
             System.out.print(mensaje);
-            if (!sc.hasNextLine()) { System.out.println(); return min; }
+            if (!sc.hasNextLine()) {
+                System.out.println();
+                return min;
+            }
             Double d = aDecimal(sc.nextLine());
             if (d != null && d >= min && d <= max) return d;
             System.out.println("Valor no válido. Escriba un número entre " + min + " y " + max + ".");
@@ -50,7 +56,10 @@ public class Consola {
     public static String leerTexto(Scanner sc, String mensaje) {
         while (true) {
             System.out.print(mensaje);
-            if (!sc.hasNextLine()) { System.out.println(); return "Sin nombre"; }
+            if (!sc.hasNextLine()) {
+                System.out.println();
+                return "Sin nombre";
+            }
             String t = sc.nextLine().trim();
             if (!t.isEmpty() && !t.contains(",")) return t;
             System.out.println("Escriba un texto sin comas.");

@@ -79,7 +79,9 @@ public class ListaVentas {
 
     // Apoyo a la persistencia y al menú
 
-    public boolean estaVacia() { return cabeza == null; }
+    public boolean estaVacia() {
+        return cabeza == null;
+    }
 
     // Id más alto de la lista, para numerar la siguiente venta
     public int mayorId() {

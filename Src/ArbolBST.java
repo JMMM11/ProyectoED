@@ -1,4 +1,5 @@
 public class ArbolBST {
+
     private NodoArbol raiz;
 
     public ArbolBST() {
@@ -27,7 +28,7 @@ public class ArbolBST {
     // 2. BÚSQUEDA
     public Producto buscar(int idBuscado) {
         NodoArbol resultado = buscarRecursivo(this.raiz, idBuscado);
-        return (resultado != null) ? resultado.dato : null;
+        return resultado != null ? resultado.dato : null;
     }
 
     private NodoArbol buscarRecursivo(NodoArbol actual, int idBuscado) {
@@ -42,7 +43,10 @@ public class ArbolBST {
 
     // 3. RECORRIDOS EN PROFUNDIDAD (DFS)
     public void recorridoInOrden() {
-        if (raiz == null) { System.out.println("Árbol vacío."); return; }
+        if (raiz == null) {
+            System.out.println("Árbol vacío.");
+            return;
+        }
         inOrdenRecursivo(this.raiz);
     }
 
@@ -55,7 +59,10 @@ public class ArbolBST {
     }
 
     public void recorridoPreOrden() {
-        if (raiz == null) { System.out.println("Árbol vacío."); return; }
+        if (raiz == null) {
+            System.out.println("Árbol vacío.");
+            return;
+        }
         preOrdenRecursivo(this.raiz);
     }
 
@@ -68,7 +75,10 @@ public class ArbolBST {
     }
 
     public void recorridoPostOrden() {
-        if (raiz == null) { System.out.println("Árbol vacío."); return; }
+        if (raiz == null) {
+            System.out.println("Árbol vacío.");
+            return;
+        }
         postOrdenRecursivo(this.raiz);
     }
 
@@ -82,12 +92,19 @@ public class ArbolBST {
 
     // 4. RECORRIDO POR NIVELES (BFS - Cola Manual)
     public void recorridoPorNiveles() {
-        if (raiz == null) { System.out.println("Árbol vacío."); return; }
+        if (raiz == null) {
+            System.out.println("Árbol vacío.");
+            return;
+        }
 
         class NodoCola {
+
             NodoArbol nodoArbol;
             NodoCola siguiente;
-            NodoCola(NodoArbol n) { this.nodoArbol = n; }
+
+            NodoCola(NodoArbol n) {
+                this.nodoArbol = n;
+            }
         }
 
         NodoCola frente = new NodoCola(this.raiz);
@@ -102,13 +119,21 @@ public class ArbolBST {
 
             if (actual.izquierdo != null) {
                 NodoCola nuevo = new NodoCola(actual.izquierdo);
-                if (fin == null) { frente = fin = nuevo; }
-                else { fin.siguiente = nuevo; fin = nuevo; }
+                if (fin == null) {
+                    frente = fin = nuevo;
+                } else {
+                    fin.siguiente = nuevo;
+                    fin = nuevo;
+                }
             }
             if (actual.derecho != null) {
                 NodoCola nuevo = new NodoCola(actual.derecho);
-                if (fin == null) { frente = fin = nuevo; }
-                else { fin.siguiente = nuevo; fin = nuevo; }
+                if (fin == null) {
+                    frente = fin = nuevo;
+                } else {
+                    fin.siguiente = nuevo;
+                    fin = nuevo;
+                }
             }
         }
     }
@@ -129,11 +154,16 @@ public class ArbolBST {
 
     private int calcularAlturaRecursivo(NodoArbol actual) {
         if (actual == null) return 0;
-        return 1 + Math.max(calcularAlturaRecursivo(actual.izquierdo), calcularAlturaRecursivo(actual.derecho));
+        return (
+            1 + Math.max(calcularAlturaRecursivo(actual.izquierdo), calcularAlturaRecursivo(actual.derecho))
+        );
     }
 
     public void imprimirArbolVisual() {
-        if (raiz == null) { System.out.println("Árbol vacío."); return; }
+        if (raiz == null) {
+            System.out.println("Árbol vacío.");
+            return;
+        }
         imprimirVisualRecursivo(this.raiz, 0);
     }
 
