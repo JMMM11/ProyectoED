@@ -3,7 +3,7 @@ import java.util.Scanner;
 // Lectura segura del teclado: nunca lanza excepción por texto inválido o vacío
 public class Consola {
 
-    // Convierte el texto a entero o devuelve null si no es un número entero
+    // conversión de texto a entero o decimal si no devuelve null. 
     public static Integer aEntero(String texto) {
         if (texto == null) return null;
         try {
@@ -24,8 +24,7 @@ public class Consola {
         }
     }
 
-    // Pide un entero entre min y max y vuelve a preguntar hasta que sea válido.
-    // Si la entrada se termina devuelve 'siSeAcaba' (en el menú, la opción Salir).
+    // Pregunta hasta que el número sea válido y esté entre min y max.
     public static int leerEntero(Scanner sc, String mensaje, int min, int max, int siSeAcaba) {
         while (true) {
             System.out.print(mensaje);
@@ -33,6 +32,7 @@ public class Consola {
                 System.out.println();
                 return siSeAcaba;
             }
+            // es lo mismo pero para precios la conversión de decimales
             Integer n = aEntero(sc.nextLine());
             if (n != null && n >= min && n <= max) return n;
             System.out.println("Valor no válido. Escriba un número entre " + min + " y " + max + ".");
@@ -52,8 +52,9 @@ public class Consola {
         }
     }
 
-    // Texto no vacío y sin comas, porque la coma separa los campos en el archivo
-    public static String leerTexto(Scanner sc, String mensaje) {
+    // Pide texto no vacío y sin comas, porque la coma separa los campos en el csv.   
+    public static String leerTexto(Scanner sc, String mensaje) 
+    {
         while (true) {
             System.out.print(mensaje);
             if (!sc.hasNextLine()) {

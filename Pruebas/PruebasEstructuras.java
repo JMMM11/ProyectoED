@@ -53,7 +53,7 @@ public class PruebasEstructuras {
         } finally {
             System.setOut(old);
         }
-        return bo.toString().trim().replace("\n", " / ");
+        return bo.toString().replace("\r", "").trim().replace("\n", " / ");
     }
 
     public static void main(String[] args) {
