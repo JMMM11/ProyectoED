@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Pila de llamadas · registrarVenta</title>
+        <style>
+            :root {
+                --bg: #16181b;
+                --panel: #1f2226;
+                --line: #33373d;
+                --txt: #edeae0;
+                --mute: #8b9096;
+                --lime: #bee36c;
+                --red: #e8786b;
+                --blue: #7fb6e8;
+            }
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                background: var(--bg);
+                color: var(--txt);
+                font:
+                    16px/1.45 system-ui,
+                    Segoe UI,
+                    Arial,
+                    sans-serif;
+                padding: 22px;
+            }
+            h1 {
+                font-size: 22px;
+                margin: 0 0 4px;
+            }
+            .sub {
+                color: var(--mute);
+                margin: 0 0 16px;
+            }
+            .mono {
+                font-family: Consolas, "JetBrains Mono", monospace;
+                font-variant-ligatures: none;
+            }
+            .grid {
+                display: grid;
+                grid-template-columns: 270px 1.35fr 1fr;
+                gap: 16px;
+            }
+            .panel {
+                background: var(--panel);
+                border: 1px solid var(--line);
+                border-radius: 6px;
+                padding: 14px 16px;
+            }
+            .lab {
+                font:
+                    700 12px/1 Consolas,
+                    monospace;
+                letter-spacing: 0.12em;
+                color: var(--lime);
+                text-transform: uppercase;
+                margin-bottom: 10px;
+            }
+            #stack {
+                display: flex;
+                flex-direction: column-reverse;
+                gap: 8px;
+                min-height: 420px;
+                justify-content: flex-start;
+            }
+            .frame {
+                border: 1px solid var(--line);
+                border-left: 4px solid var(--mute);
+                border-radius: 4px;
+                padding: 8px 10px;
+                background: #25292e;
+                animation: in 0.25s ease-out;
+            }
+            .frame.top {
+                border-left-color: var(--lime);
+                background: #2a3122;
+            }
+            .frame b {
+                display: block;
+                font-family: Consolas, monospace;
+                font-size: 14px;
+            }
+            .frame span {
+                display: block;
+                font-family: Consolas, monospace;
+                font-size: 12.5px;
+                color: var(--mute);
+            }
+            .frame.top span {
+                color: #cfd6c2;
+            }
+            @keyframes in {
+                from {
+                    opacity: 0;
+                    transform: translateY(-8px);
+                }
+                to {
+                    opacity: 1;
+                    transform: none;
+                }
+            }
+            .base {
+                font-size: 12px;
+                color: var(--mute);
+                text-align: center;
+                margin-top: 6px;
+                border-top: 1px dashed var(--line);
+                padding-top: 6px;
+            }
+            #code div {
+                white-space: pre-wrap;
+                padding-left: 2em;
+                text-indent: -1.4em;
+                font-size: 13px;
+                padding: 2px 8px;
+                border-radius: 3px;
+                color: #aeb3ab;
+            }
+            #code div.on {
+                background: rgba(190, 227, 108, 0.18);
+                color: var(--txt);
+            }
+            #exp {
+                font-size: 17px;
+                min-height: 78px;
+                margin: 0;
+            }
+            #exp b {
+                color: var(--lime);
+            }
+            svg text {
+                font-family: Consolas, monospace;
+            }
+            .ctrl {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                margin: 16px 0;
+            }
+            button {
+                background: var(--panel);
+                color: var(--txt);
+                border: 1px solid var(--line);
+                border-radius: 5px;
+                padding: 9px 18px;
+                font-size: 15px;
+                cursor: pointer;
+            }
+            button:hover {
+                border-color: var(--lime);
+            }
+            #n {
+                color: var(--mute);
+                font-family: Consolas, monospace;
+            }
+            .bar {
+                height: 4px;
+                background: var(--line);
+                border-radius: 2px;
+                flex: 1;
+            }
+            .bar i {
+                display: block;
+                height: 100%;
+                background: var(--lime);
+                border-radius: 2px;
+                transition: width 0.2s;
+            }
+            .legend {
+                color: var(--mute);
+                font-size: 13px;
+                margin-top: 8px;
+            }
+            @media (max-width: 1100px) {
+                .grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Qué pasa en memoria al registrar una venta</h1>
+        <p class="sub">
+            Ejemplo real: el usuario elige la opción 7 y vende 2 unidades del producto 60 (Webcam HD). Avanza
+            con → o con los botones.
+        </p>
+
+        <div class="panel">
+            <div class="lab">Qué está pasando</div>
+            <p id="exp"></p>
+        </div>
+
+        <div class="ctrl">
+            <button id="prev">← Anterior</button><button id="next">Siguiente →</button> <span id="n"></span>
+            <div class="bar"><i id="pb"></i></div>
+        </div>
+
+        <div class="grid">
+            <div class="panel">
+                <div class="lab">Pila de llamadas (stack)</div>
+                <div id="stack"></div>
+                <div class="base">fondo de la pila · arriba = lo que se ejecuta ahora</div>
+            </div>
+            <div class="panel">
+                <div class="lab">Árbol de productos (ArbolBST)</div>
+                <svg id="tree" viewBox="0 0 520 290" width="100%"></svg>
+                <div class="legend">
+                    Verde: nodo que se está comparando · Contorno verde: camino ya recorrido
+                </div>
+                <div class="lab" style="margin-top: 16px">Lista de ventas (ListaVentas)</div>
+                <svg id="list" viewBox="0 0 520 120" width="100%"></svg>
+            </div>
+            <div class="panel">
+                <div class="lab">Main.java · registrarVenta()</div>
+                <div id="code" class="mono"></div>
+            </div>
+        </div>
+
+        <script>
+            const CODE = [
+                "static void registrarVenta() {",
+                '  int idProducto = Consola.leerEntero(sc, "ID del producto vendido: ", 1, MAX_ID, 1);',
+                "  Producto p = inventario.buscar(idProducto);",
+                "  if (p == null) { ...; return; }",
+                "  if (p.getStock() == 0) { ...; return; }",
+                "  System.out.println(p);",
+                '  int cant = Consola.leerEntero(sc, "Cantidad (1 a " + p.getStock() + "): ", 1, p.getStock(), 1);',
+                "  int id = ventas.mayorId() + 1;",
+                "  Venta v = new Venta(id, idProducto, cant, p.getPrecio());",
+                "  ventas.agregar(v);",
+                "  p.setStock(p.getStock() - cant);",
+                '  System.out.println("Venta registrada: " + v);',
+                "}",
+            ];
+
+            const M0 = ["main()", "opcion = 7"];
+            const RV = (...v) => ["registrarVenta()", ...v];
+            // [explicación, pila, línea de código, nodo activo, camino, estado lista, stock del 60]
+            const S = [
+                [
+                    "El usuario escribió <b>7</b>. Dentro del do-while, el <b>switch</b> llama a <b>registrarVenta()</b>. Ahora mismo solo está <b>main</b> en la pila.",
+                    [M0],
+                    -1,
+                    null,
+                    [],
+                    "base",
+                    18,
+                ],
+                [
+                    "Al llamar un método, Java <b>apila un marco nuevo</b> encima. Ese marco guarda las variables del método. main queda esperando debajo.",
+                    [M0, RV()],
+                    0,
+                    null,
+                    [],
+                    "base",
+                    18,
+                ],
+                [
+                    "Primera línea: se llama a <b>Consola.leerEntero</b>, que se apila encima y espera a que el usuario escriba el ID. Escribe <b>60</b>.",
+                    [M0, RV(), ["Consola.leerEntero()", "min = 1, max = 999999", 'texto = "60"']],
+                    1,
+                    null,
+                    [],
+                    "base",
+                    18,
+                ],
+                [
+                    "leerEntero termina y <b>devuelve 60</b>. Su marco <b>sale de la pila</b> y el valor queda guardado en idProducto.",
+                    [M0, RV("idProducto = 60")],
+                    1,
+                    null,
+                    [],
+                    "base",
+                    18,
+                ],
+                [
+                    "Ahora busca el producto en el árbol: se apila <b>ArbolBST.buscar(60)</b>, que llama a su método recursivo empezando por la raíz.",
+                    [M0, RV("idProducto = 60"), ["ArbolBST.buscar()", "idBuscado = 60"]],
+                    2,
+                    null,
+                    [],
+                    "base",
+                    18,
+                ],
+                [
+                    "<b>buscarRecursivo</b> compara con la raíz <b>50</b>: 60 &gt; 50, así que <b>va a la derecha</b>. Cada llamada recursiva es un marco nuevo.",
+                    [
+                        M0,
+                        RV("idProducto = 60"),
+                        ["ArbolBST.buscar()", "idBuscado = 60"],
+                        ["buscarRecursivo()", "actual = 50"],
+                    ],
+                    2,
+                    50,
+                    [50],
+                    "base",
+                    18,
+                ],
+                [
+                    "Compara con <b>70</b>: 60 &lt; 70, así que <b>va a la izquierda</b>. La pila crece otro marco.",
+                    [
+                        M0,
+                        RV("idProducto = 60"),
+                        ["ArbolBST.buscar()", "idBuscado = 60"],
+                        ["buscarRecursivo()", "actual = 50"],
+                        ["buscarRecursivo()", "actual = 70"],
+                    ],
+                    2,
+                    70,
+                    [50, 70],
+                    "base",
+                    18,
+                ],
+                [
+                    "Compara con <b>60</b>: es igual. <b>¡Lo encontró!</b> Devuelve ese nodo. Solo hicieron falta 3 comparaciones, eso es O(log n).",
+                    [
+                        M0,
+                        RV("idProducto = 60"),
+                        ["ArbolBST.buscar()", "idBuscado = 60"],
+                        ["buscarRecursivo()", "actual = 50"],
+                        ["buscarRecursivo()", "actual = 70"],
+                        ["buscarRecursivo()", "actual = 60 ✓"],
+                    ],
+                    2,
+                    60,
+                    [50, 70, 60],
+                    "base",
+                    18,
+                ],
+                [
+                    "Las llamadas recursivas <b>regresan una por una</b> y sus marcos salen de la pila. buscar entrega el producto y p queda apuntando a <b>Webcam HD</b>.",
+                    [M0, RV("idProducto = 60", "p = Webcam HD, stock 18")],
+                    2,
+                    60,
+                    [50, 70, 60],
+                    "base",
+                    18,
+                ],
+                [
+                    "Validaciones: p <b>no es null</b> (el producto existe) y su stock <b>no es 0</b>. No entra a ningún return, así que sigue.",
+                    [M0, RV("idProducto = 60", "p = Webcam HD, stock 18")],
+                    4,
+                    60,
+                    [],
+                    "base",
+                    18,
+                ],
+                [
+                    "Pide la cantidad con leerEntero, pero con <b>máximo = stock = 18</b>. Por eso es imposible vender más de lo que hay. El usuario escribe <b>2</b>.",
+                    [
+                        M0,
+                        RV("idProducto = 60", "p = Webcam HD, stock 18"),
+                        ["Consola.leerEntero()", "min = 1, max = 18", 'texto = "2"'],
+                    ],
+                    6,
+                    60,
+                    [],
+                    "base",
+                    18,
+                ],
+                [
+                    "Ahora <b>ventas.mayorId()</b> recorre la lista de la cabeza a la cola buscando el número más alto. Encuentra <b>5</b>. Recorrer toda la lista es O(n).",
+                    [
+                        M0,
+                        RV("idProducto = 60", "p = Webcam HD", "cant = 2"),
+                        ["ListaVentas.mayorId()", "mayor = 5"],
+                    ],
+                    7,
+                    null,
+                    [],
+                    "scan",
+                    18,
+                ],
+                [
+                    "mayorId devuelve 5 y sale de la pila. El id nuevo es 5 + 1 = <b>6</b>. Se crea la venta: <b>new Venta(6, 60, 2, 55.00)</b>, y el constructor calcula el total = <b>110.00</b>.",
+                    [
+                        M0,
+                        RV(
+                            "idProducto = 60",
+                            "p = Webcam HD",
+                            "cant = 2",
+                            "id = 6",
+                            "v = Venta 6 · total 110.00",
+                        ),
+                    ],
+                    8,
+                    null,
+                    [],
+                    "base",
+                    18,
+                ],
+                [
+                    "<b>ventas.agregar(v)</b>: el último nodo (la cola) apunta al nodo nuevo y la cola pasa a ser el nodo 6. No recorre nada gracias a la cola: <b>O(1)</b>.",
+                    [
+                        M0,
+                        RV(
+                            "idProducto = 60",
+                            "p = Webcam HD",
+                            "cant = 2",
+                            "id = 6",
+                            "v = Venta 6 · total 110.00",
+                        ),
+                        ["ListaVentas.agregar()", "nuevo = nodo 6", "cola = nuevo"],
+                    ],
+                    9,
+                    null,
+                    [],
+                    "add",
+                    18,
+                ],
+                [
+                    "agregar termina. Se resta el stock: <b>18 − 2 = 16</b>. Como p apunta al mismo objeto que está en el árbol, <b>el árbol ya tiene el stock nuevo</b>.",
+                    [M0, RV("idProducto = 60", "p = Webcam HD, stock 16", "cant = 2", "id = 6")],
+                    10,
+                    60,
+                    [],
+                    "done",
+                    16,
+                ],
+                [
+                    'Imprime "Venta registrada" con el toString de la venta.',
+                    [M0, RV("idProducto = 60", "p = Webcam HD, stock 16", "cant = 2", "id = 6")],
+                    11,
+                    null,
+                    [],
+                    "done",
+                    16,
+                ],
+                [
+                    "registrarVenta termina y <b>su marco sale de la pila</b>. Sus variables desaparecen, pero la venta y el stock quedaron guardados en la lista y en el árbol. Vuelve el <b>break</b> y el do-while muestra el menú otra vez.",
+                    [M0],
+                    -1,
+                    null,
+                    [],
+                    "done",
+                    16,
+                ],
+            ];
+
+            const T = {
+                50: [260, 40],
+                30: [140, 130],
+                70: [380, 130],
+                20: [80, 225],
+                40: [200, 225],
+                60: [320, 225],
+                80: [440, 225],
+            };
+            const NAMES = {
+                50: "Laptop Dell",
+                30: "Teclado",
+                70: "Monitor",
+                20: "Cable HDMI",
+                40: "Audífonos",
+                60: "Webcam HD",
+                80: "Mouse",
+            };
+            const EDGES = [
+                [50, 30],
+                [50, 70],
+                [30, 20],
+                [30, 40],
+                [70, 60],
+                [70, 80],
+            ];
+            let i = 0;
+            const $ = (s) => document.querySelector(s);
+
+            function tree(cur, path, stock) {
+                let g = "";
+                EDGES.forEach(([a, b]) => {
+                    const on = path.includes(a) && path.includes(b);
+                    g += `<line x1="${T[a][0]}" y1="${T[a][1]}" x2="${T[b][0]}" y2="${T[b][1]}" stroke="${on ? "#BEE36C" : "#3D4248"}" stroke-width="${on ? 3 : 2}"/>`;
+                });
+                Object.keys(T).forEach((k) => {
+                    k = +k;
+                    const [x, y] = T[k];
+                    const a = k === cur,
+                        p = path.includes(k);
+                    g += `<circle cx="${x}" cy="${y}" r="24" fill="${a ? "#BEE36C" : "#25292E"}" stroke="${p || a ? "#BEE36C" : "#4A4F55"}" stroke-width="2.5"/>
+  <text x="${x}" y="${y + 6}" text-anchor="middle" font-size="17" font-weight="700" fill="${a ? "#16181B" : "#EDEAE0"}">${k}</text>
+  <text x="${x}" y="${y + 42}" text-anchor="middle" font-size="11" fill="#8B9096">${NAMES[k]}${k === 60 ? " · stock " + stock : ""}</text>`;
+                });
+                $("#tree").innerHTML = g;
+            }
+            function list(st) {
+                const n = st === "add" || st === "done" ? 6 : 5;
+                let g = "";
+                for (let k = 0; k < n; k++) {
+                    const x = 12 + k * 84,
+                        nw = k === 5,
+                        sc = st === "scan";
+                    g += `<rect x="${x}" y="40" width="62" height="40" rx="4" fill="${nw ? "#2A3122" : "#25292E"}" stroke="${nw || sc ? "#BEE36C" : "#4A4F55"}" stroke-width="2"/>
+  <text x="${x + 31}" y="66" text-anchor="middle" font-size="15" font-weight="700" fill="#EDEAE0">${k + 1}</text>`;
+                    if (k < n - 1)
+                        g += `<line x1="${x + 62}" y1="60" x2="${x + 84}" y2="60" stroke="#8B9096" stroke-width="2" marker-end="url(#ar)"/>`;
+                }
+                g += `<text x="43" y="28" text-anchor="middle" font-size="12" fill="#7FB6E8">cabeza</text>`;
+                const cx = 12 + (n - 1) * 84 + 31;
+                g += `<text x="${cx}" y="104" text-anchor="middle" font-size="12" fill="#BEE36C">cola</text>`;
+                if (st === "scan")
+                    g += `<text x="260" y="20" text-anchor="middle" font-size="12" fill="#BEE36C">mayorId recorre los 5 nodos →</text>`;
+                $("#list").innerHTML =
+                    `<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#8B9096"/></marker></defs>` +
+                    g;
+            }
+            function render() {
+                const [e, st, ln, cur, path, ls, stock] = S[i];
+                $("#exp").innerHTML = e;
+                $("#stack").innerHTML = st
+                    .map(
+                        (f, k) =>
+                            `<div class="frame${k === st.length - 1 ? " top" : ""}"><b>${f[0]}</b>${f
+                                .slice(1)
+                                .map((v) => `<span>${v}</span>`)
+                                .join("")}</div>`,
+                    )
+                    .join("");
+                $("#code").innerHTML = CODE.map(
+                    (c, k) =>
+                        `<div class="${k === ln ? "on" : ""}">${c.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</div>`,
+                ).join("");
+                tree(cur, path, stock);
+                list(ls);
+                $("#n").textContent = `Paso ${i + 1} de ${S.length}`;
+                $("#pb").style.width = ((i + 1) / S.length) * 100 + "%";
+            }
+            $("#next").onclick = () => {
+                if (i < S.length - 1) {
+                    i++;
+                    render();
+                }
+            };
+            $("#prev").onclick = () => {
+                if (i > 0) {
+                    i--;
+                    render();
+                }
+            };
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "ArrowRight" || e.key === " ") {
+                    e.preventDefault();
+                    $("#next").click();
+                }
+                if (e.key === "ArrowLeft") $("#prev").click();
+            });
+            render();
+        </script>
+    </body>
+</html>
